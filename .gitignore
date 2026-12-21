@@ -10,3 +10,4 @@ __pycache__/
 .venv/
 # Local files from the old Gradio demo
 .gradio/
+.Rhistory
