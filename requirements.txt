@@ -1,0 +1,13 @@
+numpy
+pandas
+opencv-contrib-python
+scikit-image
+scikit-learn
+matplotlib
+tabulate
+torch
+torchvision
+pillow
+gradio
+onnx
+onnxruntime

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" class="intro-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undertone: find your colors</title>
+<meta name="description" content="Seasonal color analysis from one selfie. Runs entirely in your browser; your photo never leaves your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro-name">Undertone</p>
+  <div class="intro-bar"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="pip" id="pip" hidden role="button" aria-label="Scroll back to your photo"></div>
+<main class="wrap">
+  <header class="head">
+    <div class="topbar">
+      <p class="mark"><span class="dot" aria-hidden="true"></span>Undertone</p>
+      <nav class="tabs" aria-label="Pages">
+        <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+        <a href="#" id="tabMain" class="tab" aria-current="page">analysis</a>
+        <a href="#faq" id="tabFaq" class="tab">faq</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="viewMain">
+  <section class="capture" aria-label="Your photo">
+    <h1>find your colors.</h1>
+    <p class="lede">One photo of your face. Undertone finds your color season and lets you try each color on.</p>
+
+    <div class="stage" id="stage">
+      <canvas id="view" aria-label="Photo preview"></canvas>
+      <svg class="guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill-rule="evenodd" d="M0 0H100V100H0Z M50 12 a32 41 0 1 0 0.001 0Z" fill="rgba(0,0,0,0.3)"/>
+        <ellipse class="oval" cx="50" cy="53" rx="32" ry="41" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="check" id="check" aria-live="polite"><span class="ck-dot"></span><span id="checkText"></span></div>
+      <div class="placeholder" id="placeholder">
+        <svg viewBox="0 0 64 80" width="56" height="70" aria-hidden="true"><ellipse cx="32" cy="40" rx="26" ry="35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+        <p>Take a photo or upload one to start.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <button class="src" id="camBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        Use camera</button>
+      <label class="src" for="file">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Upload photo</label>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+
+    <label class="zoom" id="zoomRow" hidden>
+      <span>Zoom</span>
+      <input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
+    </label>
+
+    <button class="go" id="go" type="button" disabled>Loading model…</button>
+    <p class="tip">Fill the oval with your face, hairline to chin. Daylight from a window works best. Your photo never leaves this device.</p>
+  </section>
+
+  <section class="outcome" id="outcome" hidden>
+    <div id="result" aria-live="polite"></div>
+    <details class="how" id="details" hidden>
+      <summary>how this result was made</summary>
+      <div class="detail" id="detailBody"></div>
+    </details>
+  </section>
+  </div>
+
+  <div id="viewFaq" hidden>
+  <h1>questions.</h1>
+  <p class="lede">How Undertone works, and where it falls short.</p>
+  <section class="qgroup">
+    <div class="qhead"><h2>the basics</h2><p>What Undertone does and how well it works.</p></div>
+    <div class="qlist">
+      <details>
+        <summary><span>what is seasonal color analysis?</span><i aria-hidden="true"></i></summary>
+        <p>A way to find the colors that suit you. You're sorted into one of four seasons by two things: warm or cool undertone, and light or deep coloring.</p>
+      </details>
+      <details>
+        <summary><span>how accurate is it?</span><i aria-hidden="true"></i></summary>
+        <p>88% on 3,401 test photos, and 95% for faces not near a season boundary. It's measured against skin-color labels, not a professional analyst.</p>
+      </details>
+      <details>
+        <summary><span>does it work for every skin tone?</span><i aria-hidden="true"></i></summary>
+        <p>Not equally. Deeper skin tones are almost always placed in autumn or winter. A future version will fix this by also using hair and eye contrast.</p>
+      </details>
+    </div>
+  </section>
+  <section class="qgroup">
+    <div class="qhead"><h2>your result</h2><p>Reading the details under your season.</p></div>
+    <div class="qlist">
+      <details>
+        <summary><span>where do these measurements come from?</span><i aria-hidden="true"></i></summary>
+        <p>Undertone reads the skin inside the three green boxes. <b>Lightness</b> (0 to 100) decides light or deep, with <span data-meta="L_thresh">61</span> as the cut-off. <b>Hue angle</b> decides warm or cool, with <span data-meta="hue_thresh">51</span>° as the cut-off.</p>
+      </details>
+      <details>
+        <summary><span>why is magenta showing in my boxes?</span><i aria-hidden="true"></i></summary>
+        <p>Magenta marks pixels that aren't skin, like hair or background, so they're left out. If there's a lot of it, zoom in until your face fills the oval.</p>
+      </details>
+      <details>
+        <summary><span>why does the measured season differ from my result?</span><i aria-hidden="true"></i></summary>
+        <p>Your result comes from a model that looks at your whole face. The measurement only looks at the three boxes, so near a season boundary they can disagree.</p>
+      </details>
+      <details>
+        <summary><span>can i see how other seasons look on me?</span><i aria-hidden="true"></i></summary>
+        <p>Yes. Tap any season under "how close each season was" to preview its colors on your photo, then tap "Back to my result."</p>
+      </details>
+      <details>
+        <summary><span>why did my result change between photos?</span><i aria-hidden="true"></i></summary>
+        <p>Lighting. A warm lamp or a dim room can shift your season. Face a window in daylight for the most consistent result.</p>
+      </details>
+    </div>
+  </section>
+  <section class="qgroup">
+    <div class="qhead"><h2>privacy</h2><p>Where your photo goes.</p></div>
+    <div class="qlist">
+      <details>
+        <summary><span>is my photo saved anywhere?</span><i aria-hidden="true"></i></summary>
+        <p>No. Everything runs in your browser, so your photo never leaves your device.</p>
+      </details>
+    </div>
+  </section>
+  </div>
+
+  <p class="credit">Built by Emmy Redden. <a id="repoLink" href="#">Source code on GitHub</a>.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Never upload the dataset (UTKFace is licensed for non-commercial research and contains real people's faces)
+data/
+# Training runs and outputs are large and can be regenerated
+runs/
+outputs/
+# Python and Mac clutter
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# Local files from the old Gradio demo
+.gradio/

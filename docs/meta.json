@@ -1,0 +1,31 @@
+{
+  "classes": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+  ],
+  "img_size": 224,
+  "L_thresh": 60.990914474128815,
+  "hue_thresh": 51.07411421706708,
+  "skin_regions": {
+    "left_cheek": [
+      0.22,
+      0.5,
+      0.38,
+      0.65
+    ],
+    "right_cheek": [
+      0.62,
+      0.5,
+      0.78,
+      0.65
+    ],
+    "forehead": [
+      0.38,
+      0.16,
+      0.62,
+      0.27
+    ]
+  }
+}
