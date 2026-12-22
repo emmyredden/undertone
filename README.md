@@ -89,13 +89,13 @@ cd docs && python -m http.server 8000                        # open http://local
 undertone/      the library: skin measurement, labeling, model, prediction
 scripts/        one script per step: measure, label, train, evaluate, export
 docs/           the website (HTML/CSS/JS + the ONNX models), served by GitHub Pages
-demo/           an earlier local demo built with Gradio
+legacy/demo/    the first demo (Gradio), kept for reference; the web app in docs/ replaced it
 tests/          synthetic faces for testing the pipeline without the real dataset
 ```
 
 ## Credits
 
-- Built by Emmy Redden, using Claude as a coding assistant.
+- Built by Emmy Redden
 - Face dataset: [UTKFace](https://susanqq.github.io/UTKFace/) (non-commercial research use; images are not included in this repo).
 - Framing check: [Ultra-Light-Fast-Generic-Face-Detector-1MB](https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB) by Linzaer, MIT License.
 - In-browser inference: [ONNX Runtime Web](https://onnxruntime.ai/).

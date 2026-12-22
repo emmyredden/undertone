@@ -1,8 +1,8 @@
 """Undertone demo: upload a photo (or use the webcam) and get your color season.
 
     pip install gradio
-    python demo/app.py --checkpoint runs/exp1/best.pt
-    python demo/app.py --share          # also prints a public link you can send people
+    python legacy/demo/app.py --checkpoint runs/exp1/best.pt
+    python legacy/demo/app.py --share          # also prints a public link you can send people
 
 Then open http://127.0.0.1:7860 in your browser.
 """
@@ -11,7 +11,7 @@ import base64
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import cv2
