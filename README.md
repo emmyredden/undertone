@@ -4,6 +4,8 @@
 
 **Try it:** https://emmyredden.github.io/undertone/
 
+![Undertone: framing check, result, and draping colors on your photo](media/demo.webp)
+
 The model runs entirely in your browser, so photos are never uploaded.
 
 ---
