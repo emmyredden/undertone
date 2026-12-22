@@ -12,8 +12,9 @@ The model runs entirely in your browser, so photos are never uploaded.
 
 ## Why I built it
 
-Color analysis has become super popular, but in-person sessions are hard to come by and can cost hundreds of dollars.
-So, I wanted to see whether or not a model could give a useful answer from a single photo, and to measure where it falls short.
+Color analysis has become super popular, and is something I've always wanted to try. But there's one big thing holding me back, 
+in-person sessions are incredibly hard to come by and can cost hundreds of dollars.
+So... I wanted to see whether or not I could recreate this procedure: to develop a model that could give a useful answer from a single photo!
 
 ## How it works
 
@@ -39,7 +40,7 @@ Measured on 3,401 held-out test photos:
 | First model | 91.5% | 0.89 | 98.0% |
 | Lighting-robust model (**used in the app**) | 88.0% | 0.84 | 95.0% |
 
-These numbers measure agreement with my labeling pipeline, not with a professional color analyst.
+(Note: These numbers measure agreement with my labeling pipeline, not with a professional color analyst).
 
 ## What I found
 
