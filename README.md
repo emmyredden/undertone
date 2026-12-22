@@ -2,11 +2,11 @@
 
 **Seasonal color analysis from one selfie.** Undertone matches you to a color season (spring, summer, autumn or winter) and lets you try each recommended color on your own photo.
 
-**Try it:** https://emmyredden.github.io/undertone/
+**Give it a try! :** https://emmyredden.github.io/undertone/
 
 ![Undertone: framing check, result, and draping colors on your photo](media/demo.webp)
 
-The model runs entirely in your browser, so photos are never uploaded.
+Note : The model runs entirely in your browser, so photos are never uploaded.
 
 ---
 
