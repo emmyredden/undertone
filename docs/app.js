@@ -222,7 +222,7 @@ $("camBtn").addEventListener("click", async () => {
     const v = document.createElement("video");
     v.playsInline = true; v.muted = true; v.srcObject = stream;
     await v.play();
-    setSource(v, true, 2);   // webcams frame the whole upper body, so start zoomed in
+    setSource(v, true, 1);   // start unzoomed; the framing hint tells people to move closer
   } catch (e) {
     console.error(e);
     showNote("Camera blocked or unavailable. Allow camera access in your browser, or upload a photo instead.");
