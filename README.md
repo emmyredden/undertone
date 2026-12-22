@@ -62,6 +62,7 @@ The robust model scores lower overall (88% vs. 91.5%), but I chose it for the ap
 - **Runs on-device:** no backend, no hosting cost, and photos never leave the browser.
 - **4x smaller model:** int8 weight quantization shrinks the download from 45 MB to 11 MB. The compressed model was kept only after it matched the original's predictions on the test set (see `scripts/10_shrink_model.py`).
 - **Live framing feedback:** a small on-device face detector checks, several times a second, that your face fills the oval and is well lit, before the season model runs. In my own testing, poor framing was a common cause of wrong results.
+- **Privacy-friendly usage stats:** anonymous counts of visits and results by season ([GoatCounter](https://www.goatcounter.com/), no cookies), never photos.
 - **Interactive results:** tap any color, neutral or metal to drape it around your photo, preview other seasons, and save your palette as an image.
 
 ## Limitations and next steps

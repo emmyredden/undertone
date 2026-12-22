@@ -305,6 +305,7 @@ go.addEventListener("click", async () => {
     if (wait > 0 && !reduceMotion()) await new Promise((r) => setTimeout(r, wait));
     lastRun = { probs, meanSat: satSum / n, skin, data: new Uint8ClampedArray(data), size };
     const predicted = showResult(probs, satSum / n, skin);
+    track(`result/${predicted.toLowerCase()}`, `Result: ${predicted}`);
     if (skin) showDetails(skin, predicted);
   } catch (e) {
     console.error(e);
@@ -503,6 +504,13 @@ function showResult(probs, meanSat, skin, view = null) {
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// anonymous usage counts (GoatCounter). Only event names like "result/summer" are sent, never the photo.
+// GoatCounter skips localhost, so testing locally doesn't add to the numbers.
+function track(path, title) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: title || path, event: true }); }
+  catch (e) { /* counting is optional; never let it break the app */ }
+}
+
 // ---------- draping: tap a color to try it on; on desktop, hovering previews it ----------
 const drapeState = { left: null, hover: null, ringHover: null };
 const same = (a, b) => !!a && !!b && a.name === b.name && a.hex === b.hex;
@@ -526,7 +534,7 @@ const item = (el) => ({ name: el.dataset.name, hex: el.dataset.hex, bg: el.datas
 const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 result.addEventListener("click", (e) => {
-  if (e.target.closest("#saveBtn")) { saveCard(); return; }
+  if (e.target.closest("#saveBtn")) { saveCard(); track("save-image", "Saved palette image"); return; }
   if (e.target.closest("#backBtn")) { showResult(lastRun.probs, lastRun.meanSat, lastRun.skin); return; }
   const bar = e.target.closest(".bar[data-season]");
   if (bar && lastRun) { showResult(lastRun.probs, lastRun.meanSat, lastRun.skin, bar.dataset.season); return; }
@@ -618,7 +626,10 @@ function route() {
   if (faq) $("tabFaq").setAttribute("aria-current", "page"); else $("tabMain").setAttribute("aria-current", "page");
   moveTabInd();
   window.scrollTo(0, 0);
+  if (faq && lastView !== "faq") track("faq", "Opened FAQ");
+  lastView = faq ? "faq" : "main";
 }
+let lastView = null;
 function moveTabInd() {
   const a = document.querySelector('.tab[aria-current="page"]'), ind = $("tabInd");
   ind.style.width = a.offsetWidth + "px";
